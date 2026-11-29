@@ -461,7 +461,26 @@ Hi Figure~\ref{fig:QA sequence diagram}
 \caption[QA sequence diagram]{QA sequence diagram.}
 \label{fig:QA sequence diagram}
 \end{figure}
-\subsubsection{Database Design of ???}
+
+\subsubsection{Database Design of the Research Document Q\&A System}
+Figure~\ref{fig:er-diagram} shows a database design that defines the structural organization of document storage, extracted multimodal components, indexing references, and retrieved items.\\
+
+The \texttt{DOCUMENT} entity stores metadata for uploaded research papers, including file paths, page count, and processing status. Each document is analyzed into several \texttt{DOCUMENT\_ELEMENT} entities, which represent the extracted structural components such as paragraphs, figures, tables, and graphs. These elements retain their spatial coordinates and page numbers, reflecting the deep layout-aware parsing strategy used in the system.\\
+
+Text elements are broken down into \texttt{TEXT\_CHUNK} entities to handle different media independently. This division maintains a coherent context without arbitrary boundaries; at the same time, visual elements are processed by a locally hosted \ac{VLM} to generate \texttt{VISUAL\_DESCRIPTION} entities, where these entities store high-level summaries and detailed textual descriptions of figures and diagrams, which help for retrieval purposes.\\
+
+The \texttt{TEXT\_INDEX\_ENTRY} entity stores references to semantic embeddings along with references to the \ac{BM25} keyword index. The \texttt{VISUAL\_INDEX\_ENTRY} entity stores references to visual embeddings, enabling independent visual retrieval without relying solely on textual descriptions.\\
+
+The \texttt{QUESTION} entity records user queries in natural language along with system-generated answers and timestamps. The \texttt{QUESTION\_DOCUMENT} entity resolves the many-to-many relationship between questions and documents, allowing a single question to target multiple documents and vice versa. The \texttt{RETRIEVED\_ITEM} entity stores the specific multimodal evidence (pieces of text or visual elements) used to answer a specific question, as this entity provides a record of how the evidence was ranked and combined before generating the answer.\\
+
+This structured design ensures that the system can efficiently store, index, and retrieve textual and visual information, while maintaining the independence of each modality until the final integration of the retrieval.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{ER Diagram.png}
+\caption[Entity-Relationship diagram]{ER diagram of the system database.}
+\label{fig:er-diagram}
+\end{figure}
 
 \cleardoublepage
 \section{Technical Development Plan}
