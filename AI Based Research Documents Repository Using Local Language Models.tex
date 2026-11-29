@@ -419,6 +419,31 @@ The second part of the system architecture design is the internal organization o
 \label{fig:layered_architecture_diagram}
 \end{figure}
 \subsection{Design Justification}
+This system design is predicated on the necessity of establishing a well-organized structure that facilitates and bolsters the system's functions and objectives. The client-server architecture ensures efficient communication between the web-based client and the server where user requests are processed. Additionally, the hierarchical structure of the backend components introduces a modular quality, which is crucial for ensuring maintainability, scalability, and flexibility; each layer carries out specific functions, thereby simplifying the management of the system's elements. The layer responsible for processing and retrieving information from the textual and visual data contained within research papers plays a vital role in addressing the challenges associated with such data.
+
+\subsubsection{Architectural Design}
+The multilayered architecture was used for structuring the backend system, where there are four different layers, such as the API layer, application layer, multimodal processing and retrieval layer, and data access and storage layer. This kind of architecture improves the clarity, flexibility, maintenance, and extendibility of the system since each layer has a well-defined role in the system. Furthermore , the architecture helps the different components to interact in a coordinated manner without overlapping the roles.
+
+\subsubsection{Local Processing and Privacy }
+Instead of using cloud \ac{AI} services for processing, local processing was employed . This was done because it is essential that the documents may contain unpublished academic research or sensitive information. Local processing allows the system to have more control over its data by not having to transfer any documents to external servers.
+
+\subsubsection{Document Processing Tools }
+MinerU was selected because of its capability to perform document layout analysis and structured content extraction without losing the connections between document components. \ac{PDF} handling is done through PyMuPDF, and Tesseract \ac{OCR} is used for extracting the text from scanned documents. These tools facilitate the preparation of research documents for further analysis.
+
+\subsubsection{Hybrid and Visual Retrieval }
+
+A combination of keyword-based and semantic retrieval was selected to improve the retrieval of relevant information. \ac{BM25} identifies content based on keyword matching, while BGE-M3 generates semantic embeddings to retrieve information based on meaning. ChromaDB is used to store and retrieve vector representations.\\
+
+For visual information, ColQwen2 is used to retrieve relevant figures, charts, and other visual elements independently. The \ac{RRF} algorithm combines the retrieved results from the different retrieval methods into a unified ranking.
+
+\subsubsection{Local AI Model}
+It has been selected to use Qwen2.5-VL-7B-Instruct as the \ac{VLM} because it is important to have knowledge of both visuals and text for this project. By running this model using Ollama, it is possible for the system to provide the output using the retrieved document's content.
+
+\subsubsection{Web-Based Interface }
+A web-based interface has been selected to ensure that the system is easy to access and use. HTML, CSS, and JavaScript will be used to create the front end, while PHP will serve as the interface for the web application and act as a means to connect the front end with the back end. The back end, on the other hand, uses Python to perform all its tasks.\\
+
+Overall, all these choices of technologies and approaches help achieve the key goals of the project in that it is a well-organized and multimodal database with a focus on privacy.
+
 
 \subsection{System Diagrams}
 The system moves through different stages and performs several operations. This section presents the system organization and operations from different perspectives in several diagrams. These diagrams are mainly used to provide a descriptive overview of the system by illustrating how it is organized, how its components interact with one another, and how the workflow of the system operations can be presented. In addition, system diagrams will provide a clear understanding of the system design and implementation. The following subsections describe some diagrams used to present the proposed system.
@@ -450,8 +475,23 @@ Second, the question answering operation is presented as another workflow, as sh
 \end{figure}
 
 
-\subsubsection{Wireframes of ???}
-\subsubsection{Use Case Diagram of ???}
+\subsubsection{Wireframes of the Proposed System}
+Wireframes represent the suggested interface of an AI-powered research document repository, showing how the user interacts with the system. They mainly concentrate on some important screens and their functions, including uploading research documents, looking through uploaded files, and interacting with a local \ac{AI} model by submitting questions about the documents via chat interface. The interface is aimed at being intuitive and understandable, allowing users to interact with the system easily.\\
+
+After processing the document, users have the opportunity to submit queries related to its contents via chat interface. First of all, the system checks whether the selected document is processed and indexed. Then, textual data are retrieved using the keyword-based search \ac{BM25} and dense semantic search, and the results are fused using the \ac{RRF} algorithm. In case there are any visuals within the document, related visual findings are extracted and fused with textual findings by means of "multimodal retrieval fusion." Finally, the most important information is sent to a  \ac{VLM}.
+
+
+\subsubsection{Use Case Diagram of the System}
+The Use Case Diagram shows a view of the primary interactions that occur between users and the AI-Based Research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
+
+Furthermore, the use case diagram describes the process of answering questions. Users raise questions which are processed by the system whereby it retrieves relevant textual and visual data from the uploaded documents. The retrieved results are combined using \ac{RRF} and then provided to the local generative AI model which generates the answer according to the evidence presented to it. Lastly, the answer is presented together with references which aid users in verifying information and determining its source. This can be viewed in Figure~\ref{fig:Use_Case_Diagrams} below.
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{Use Case Diagrams.png}
+\caption[Use Case Diagram]{ Use Case Diagram.}
+\label{fig:Use_Case_Diagrams}
+\end{figure}
+
 \subsubsection{Activity Diagram of ???}
 \subsubsection{Question Answering Sequence Diagram}
 Hi Figure~\ref{fig:QA sequence diagram}
