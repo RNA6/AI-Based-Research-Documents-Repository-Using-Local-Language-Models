@@ -84,25 +84,15 @@ Scientific research documents convey important data both in their written form a
 \begin{acronym}[123456]  
   \acro{API}{Application Programming Interface} 
   \acro{AI}{Artificial Intelligence}
-  \acro{ASR}{Automatic Speech Recognition}
   \acro{BM25}{Best Matching 25}
-  \acro{CCA}{complex concentrated alloys}
-  \acro{FAISS}{Facebook AI Similarity Search}
-  \acro{FTE}{full-time equivalent}
   \acro{GPU}{Graphics Processing Unit}
-  \acro{HEA}{high entropy alloys}
-  \acro{HITL}{Human-in-the-Loop}
   \acro{IR}{Information Retrieval} 
   \acro{LLM}{Large Language Model}
   \acro{LVLMs}{large vision language models}
-  \acro{MAE}{mean absolute error}
-  \acro{MDA}{Materials Database Agent}
-  \acro{MIP}{Multimodal Ingestion Pipeline}
   \acro{MQA}{multimodal questions and answer}
   \acro{nDCG@5}{normalized discounted cumulative gain at 5}
   \acro{OCR}{Optical Character Recognition}
   \acro{PDF}{Portable Document Format}
-  \acro{PFTFI}{Fine Tuning with Feedback Inheritance}
   \acro{QA}{question answering}
   \acro{RAG}{Retrieval Augmented Generation}
   \acro{RCG}{representation compression via generation}
@@ -204,28 +194,11 @@ Dong et al. \cite{Dong2026DocResearcherAU} (2026) developed a new system called 
 
 The second stage of the methodology is the online stage or Doc-Researcher framework for multimodal deep research. It organizes the research process into four roles. First, the planner divides the query into sub-queries Second, the searcher retrieves the relevant documents identified by planner. Third, the refiner removes duplicates and assesses whether the collected evidence is sufficient and initiates additional retrievals when necessary. Fourth, the reporter generates the answer to the question by combining the collected evidence alongside the citation metadata. Doc-Research has achieved an overall answer accuracy of 50.6\%, While the hybrid retrieval, which combines text-only retrieval and vision-only retrieval, achieved 42.4 - 50.6\% accuracy, which outperforms other retrieval techniques by 3 - 5\%.\\
 
-Gosmar and Zenezini \cite{Gosmar2026MADPAM} (2026) introduced MADP, a multiagent architecture designed to automate enterprise document processing by integrating deep learning for classification and analysis with \ac{LLM} for data mining, while ensuring high accuracy through selective human verification. The methodology comprises five sequential modules: a Classifier Agent utilizing a ResNet-18 CNN to identify document types and suppliers; a Splitter Agent to separate logical units in multi-page documents; a Parser Agent using the Docling library to convert formats to Markdown, thereby reducing noise and tokens; an Extraction Agent employing \ac{LLM} with specific prompts to deduce JSON information; and a Validator Agent applying a novel \ac{PFTFI} mechanism for post-processing. This pipeline is supplemented by a \ac{HITL} interface, where human moderators correct extracted metadata.\\
+HI \cite{Zhai2026DualChannel}
 
-Evaluated using document-level accuracy, field-level F1 scores, and processing time, the system was tested on a dataset of 955 multilingual (Italian, English, German, French, and Arabic) documents from over 50 heterogeneous suppliers, alongside a 100-document stratified subset for ablation studies and a projected scenario of 100,000 annual invoices. In production, the system achieved a 97.0\% full automation rate, requiring non-\ac{AI} intervention for only 3\% of documents. The ablation study showed that MADP with \ac{HITL} supervision reached a 98.5\% document-level accuracy, with the Parser Agent alone improving accuracy by 17.5 percentage points. Model evaluations revealed that Mistral-Small-3.2 achieved the highest F1 score (92.9\%), while DeepSeek-OCR-Regolo offered the fastest inference time. Scaling to 100,000 invoices annually reduces \ac{FTE} labor requirements by nearly 70\%, and the hybrid \ac{AI}+\ac{HITL} approach significantly boosts sustainability by cutting CO2 emissions and energy consumption by 69\%, and water usage by 63\% compared to traditional manual processing.\\
+Hi2 \cite{Gangadhara2025BMATRAG}
 
-Chandrasekhar et al. \cite{Chandrasekhar2026MaterialDA} (2026) introduced the \ac{MDA}, a multi-agent system architecture designed to automate the extraction of structured data from materials science literature by converting research \acp{PDF} into unified tabular databases using multimodal \ac{LLM} and parallel processing. The \ac{MDA} methodology comprises four sequential stages: an input and extraction stage that processes \acp{PDF} using the MCP model and the marker-\ac{PDF} tool to generate Markdown files for text and tables, and JPEG images for graphs; a data decomposition stage that organizes outputs into local subfolders per paper to preserve multimodal context; a parallel processing stage where a main agent spawns independent "doc-writer" sub-agents to synchronously read subfolders and extract material parameters into structured JSON files; and a compilation stage where a "csv-writer" agent unifies the JSON files into a single CSV database. The system is prompt-driven and incorporates \ac{HITL} supervision for guidance and verification.\\
-
-The system was evaluated using two experimental MeltpoolNet manufacturing kits containing 789 rows of process parameters and material properties, alongside a dataset of \ac{HEA} and \ac{CCA} comprising 366 rows of mechanical properties embedded within graphs, diagrams, and stress-strain curves rather than regular text. Results demonstrated that \ac{MDA} is a highly scalable solution with performance varying by data type. For the text and table-rich MeltpoolNet dataset, the GLM 5V Turbo model achieved the highest F1 scores, while Qwen-3.5 recorded the lowest \ac{MAE} for melting temperature. Conversely, for the graph-heavy \ac{HEA}/\ac{CCA} dataset, Claude Opus 4.6 outperformed other models by accurately reproducing mechanical properties with minimal errors, whereas GPT Series models exhibited larger errors. Ultimately, the GLM 5V Turbo model was identified as the most balanced base model for handling diverse data formats.\\
-
-A. R and R. Dk \cite{R2026DOCGA} (2026) proposed DOC GPT, an offline document-based chatbot that answers user questions according to uploaded \ac{PDF} documents, without using public \ac{API} services. The methodology is based on \ac{RAG} and consists of the following operation sequence. Initially, a \ac{PDF} file is uploaded by the user, and information is extracted from the \ac{PDF} file using \ac{OCR}, then the information is divided into chunks while retaining context. Third, these chunks are encoded into semantic vectors via Sentence Transformers and saved in the vector DB (e.g., \ac{FAISS}, Chroma). Fourth, in the case of user's question the system performs a semantic similarity search and reranks of the most relevant chunks. Fifth, this context is passed to a local \ac{LLM} via Ollama (Llama, Mistral, etc.) to produce grounded answers. Sixth, the generated answer is returned to the frontend and shown to the user. The use of local machines allows the system to maintain document privacy and operate offline, while also enabling web search when necessity.\\
-
-To perform the system evaluation, two major datasets were utilized: DocVQA and the ArXiv Papers Dataset. DocVQA contains a collection of thousands of document images such as scans of reports, letters, and multi-column forms accompanied by the corresponding natural-language questions and ground-truth answers. It was used to evaluate the ability of the system's work with complex layouts, scans, visual elements, and \ac{OCR} text. The second dataset, the ArXiv Papers Dataset, comprises a large set of scientific papers related to various research areas. This dataset helped to test the ability of the system's work with long documents, complex technical language, text chunks, and semantic search. Based on the reported results, the system demonstrated very good response accuracy and did not hallucinate, as it was strongly grounded in the locally retrieved document contents. Thanks to the combination of \ac{FAISS} vector search and reranking, it was possible to provide high-precision document retrieval, while \ac{OCR} worked successfully with complex, scanned, and multicolored document layouts. Ollama facilitated the entire process of work locally and offline.\\
-
-Ahamed et al. \cite{AlthafAhamed2026AMA} (2026) proposed "A Multimodal and Multilingual Offline Retrieval-Augmented Generation System Using Local \ac{LLM}," an approach that is offline and privacy-preserving for deploying \ac{RAG}-based systems without using any \ac{API} or internet connection. This approach works on the \ac{MIP} framework , which accepts various inputs like \acp{PDF}, scanned documents, images, and audio recordings. Digital \ac{PDF} inputs are converted to text using PyMuPDF. Scanned documents and images are processed using Tesseract \ac{OCR}. Audio recordings are transcribed using \ac{ASR}. The text obtained from different types of inputs is further segmented into small fragments, and dense embeddings are created. A Hybrid Search method performs both keyword-based retrieval and dense retrieval of the most semantically similar content using a combination of \ac{BM25} and ChromaDB. The retrieved results are merged, ranked using \ac{RRF}, and the obtained context is passed as input to the local Mistral-7B through Ollama to get citation-backed responses. As illustrated in Figure~\ref{fig:Fusion-Seek}, Fusion-Seek implements a method based on the functioning of four different layers, namely multimodal input, text extraction, chunking, embedding creation, hybrid retrieval, and finally, response generation using a local \ac{LLM}.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=0.5\textwidth]{Fusion-Seek.png}
-\caption[Fusion-Seek: four-layer end-to-end system architecture]{Fusion-Seek: four-layer end-to-end system architecture \cite{AlthafAhamed2026AMA}.}
-\label{fig:Fusion-Seek}
-\end{figure}
-
-This work was implemented and evaluated based on technologies such as PyMuPDF, Tesseract \ac{OCR}, \ac{ASR}, \ac{BM25}, ChromaDB, Ollama, and Mistral-7B. The proposed approach can process various types of documents such as technical manuals, policy documents, scientific papers, scans and images, and meeting transcripts. These experiments showed that the combination of \ac{BM25} keyword search, dense vectors, and \ac{RRF} can increase the quality of contextual search and decrease hallucinations in contrast to vector-based-only search. Using Ollama and Mistral-7B proved that it is possible to generate citation-grounded responses completely offline.\\
+Hi3 \cite{Benhaida2025Sci2XML}
 
 Chen et al. \cite{Chen2026SciMDRAS} (2026) introduced SciMDR, which is a \ac{QA} dataset designed to train models for understanding multimodal content within research documents, such as text, figures, and tables. It consists of 304,461 \ac{QA} pairs derived from approximately 20,000 research papers; the \ac{QA} pairs are divided into three types: \ac{TQA} pairs, vision-only QA pairs (\ac{VQA}), and \ac{MQA} pairs that require information from both text and visuals. The dataset was constructed in two stages. First, research papers were parsed with MinerU2.5 \ac{OCR} to extract text, captions, figures, and tables. The text information was then fed to GPT-5.1 to extract discrete claims from the text. These claims were used to guide the generation of questions. By supplying the claims, the model generates questions whose answers correspond to the provided claims. Then, claims with their associated visuals are used to generate \ac{MQA} pairs, while text-only claims are used to generate \ac{TQA} pairs. \ac{VQA} pairs are generated separately by providing visual information to the model.\\
 
@@ -235,7 +208,7 @@ The summary of literature review is represented in Table~\ref{tab:Literature}, w
 
 \begin{table}[h]
     \centering
-    \caption{Summary of literature review}
+    \caption{Summary of literature review comparing previous studies in terms of methodology, dataset, and performance}
     \begin{tabular}{|>{\raggedright\arraybackslash}p{0.14\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|}
         \hline
         \textbf{Authors} & \textbf{Method} & \textbf{Dataset} & \textbf{Performance} \\
@@ -250,30 +223,25 @@ The summary of literature review is represented in Table~\ref{tab:Literature}, w
         M4DocBench for evaluation &
         50.6\% answer accuracy on M4DocBench and 3.4x higher than state-of-the-art baselines \\
         \hline
-        \textbf{Gosmar and Zenezini} &
-        MADP, \ac{HITL}, \ac{PFTFI} &
-        955 production documents; 100-document evaluation subset &
-        98.5\% accuracy with \ac{HITL}, compared with 85\% for pure \ac{AI} automation \\
-        \hline
-        \textbf{Chandrasekhar et al.} &
-        \ac{MDA}, Marker\ac{PDF} &
-        MeltpoolNet and \ac{HEA}/\ac{CCA} databases for evaluation &
-        Up to 75.00\% F1 for figure-derived depth-of-MeltPool extraction \\
-        \hline
-        \textbf{R. and Dk.} &
-        \ac{RAG}, \ac{OCR} &
-        DocVQA and arXiv Papers Dataset for evaluation &
-        Improved semantic retrieval accuracy; no numerical accuracy reported \\
-        \hline
-        \textbf{Ahamed et al.} &
-        \ac{MIP}, \ac{OCR}, \ac{ASR}, Hybrid Search (\ac{BM25} and semantic search), Ollama &
-        Technical manuals, legal/policy documents, research papers, images, scanned documents, audio &
-        87.4\% Recall@10, 84.9\% Precision@10, 0.82 MRR with hybrid \ac{RRF} \\
-        \hline
         \textbf{Z. Chen et al.} &
         Scientific multimodal dataset construction &
         SciMDR for training and SciMDR-Eval for evaluation &
         49.1\% accuracy on SciMDR-Eval when Qwen2.5-VL-7B is fine-tuned on SciMDR, which is 29.3\% higher \\
+        \hline
+        \textbf{W. Zhai et al.} &
+        method &
+        dataset &
+        performance \\
+        \hline
+        \textbf{N. Gangadhara et al.} &
+        method &
+        dataset &
+        performance \\
+        \hline
+        \textbf{Y. Benhaida et al.} &
+        method &
+        dataset &
+        performance \\
         \hline
         \textbf{Proposed Strategy} &
         A combination of Deep Document Parsing, Hybrid Search (\ac{BM25} and semantic search), \ac{RAG}, and Hybrid Retrieval &
@@ -301,20 +269,20 @@ Doc-Researcher \cite{Dong2026DocResearcherAU} uses a deep research approach that
 
 \textbf{Proposed strategy:} To reduce computing demands, the system uses a simpler, non-iterative workflow. It processes the document in one pass-parsing, embedding, retrieving, and generating-without looping back multiple times for each query. By skipping repeated retrieval and refinement steps, the process becomes much faster and uses fewer resources while still providing good context for answering questions. 
 
-\subsubsection{Challenge 3: Limited Multimodal Information Extraction}
-The \ac{MDA} system \cite{Chandrasekhar2026MaterialDA} primarily processes the document into machine-readable content. The MDA system uses an extraction approach that is limited to textual information embedded in the document. Therefore, the system may not fully capture the scientific information represented in visual content, as its main process is the processing of captions and paragraphs relevant to images. As a result, important measurements and other scientific information contained within images may be lost or not fully captured, leading to incomplete representations of research documents, particularly when they contain essential scientific information embedded in images.\\
+\subsubsection{Challenge 3: }
 
-\textbf{Proposed strategy:} To avoid losing details, the system employs a deep multimodal parsing step with the MinerU library. Rather than just grabbing captions or nearby text, it extracts actual visual components such as graphs, charts, and figures. These are then analyzed using Qwen2.5-VL-7B-Instruct. This allows the system to grasp the meaning within images, leading to a complete and accurate representation of the document's content.
 
-\subsubsection{Challenge 4: Limitations in Context Retrieval}
-DOC GPT \cite{R2026DOCGA} uses static-size chunking when processing textual information. This type of chunking might potentially divide connected ideas into different chunks and could lead to limited context and missing complete information about the query. In addition, chunks may include two or more ideas that might be irrelevant to the intended query.\\
+\textbf{Proposed strategy:} 
 
-\textbf{Proposed strategy:} To keep ideas connected and prevent context loss, the system replaces fixed-size text chunks with layout-aware chunking. It reads the document's structure and splits the text into meaningful units, such as paragraphs, sections, or blocks, based on how the document is organized. This ensures that each chunk retains coherent thoughts and does not mix unrelated parts.
+\subsubsection{Challenge 4: }
 
-\subsubsection{Challenge 5: Limitations in Cross-Modal Retrieval}
-The Multimodal and Multilingual Offline \ac{RAG} System \cite{AlthafAhamed2026AMA} applies a reranking technique called RRF that combines the keyword and semantic searches for only document text chunks. However, the system cannot combine and rerank across multimodal evidence. As a result, the system may struggle to combine relevant text and images with the user’s query. \\
 
-\textbf{Proposed strategy:} To improve cross-modal retrieval, the system adds a multimodal hybrid retrieval stage. After searching for text and visuals, it generates two ranked lists-one for text chunks and another for images. Then, it applies the \ac{RRF} algorithm to combine both lists. This fusion occurs at retrieval time, merging text and image results into a single list. This helps the system gather multimodal evidence to answer the user's questions more effectively.
+\textbf{Proposed strategy:} 
+
+\subsubsection{Challenge 5: }
+
+
+\textbf{Proposed strategy:}
 
 
 \subsection{Justifications of the Selected Approach}
@@ -344,9 +312,9 @@ Finally, at the local generation stage, all information and evidence relevant to
 The proposed multimodal \ac{RAG} pipeline is selected because it preserves the independence of textual and visual information during retrieval, and it only combines the results at the end of the retrieval process. Prepared context and original visual content are supplied to the local \ac{VLM} to generate the answers. On the other hand, the alternative multimodal \ac{RAG} pipeline simplifies the retrieval by relying on the conversion of visual content into descriptions before retrieval without independently retrieving the actual visuals. Moreover, only textual information and visuals descriptions are supplied to the local \ac{LLM}. As a result, the alternative multimodal \ac{RAG} pipeline may fail to retrieve visual content whose relevant information was not captured by the generated descriptions.
 
 \subsection{Discussion of Tools and Techniques to be Used}
-This project aims to integrate various technologies for document processing, visual understanding, search, and local language models to develop an \ac{AI}-based research documents database. The MinerU library \cite{Wang2024MinerUAO} will be used to perform layout-aware \ac{PDF} parsing tasks, whereas PyMuPDF \cite{artifex2026pymupdf} will facilitate the handling of \ac{PDF} and page-level tasks like extraction and rendering of pages. Tesseract \ac{OCR} \cite{Smith2007AnOO} will perform the task of extracting text from scanned pages or images. To process visual information (images, figures, etc.), Qwen2.5-VL-7B-Instruct \cite{Bai2025Qwen25VLTR} will be used to understand the information that cannot be comprehended using text extraction techniques alone. The use of visual information alongside textual content is also supported by multimodal document-processing approaches presented in \cite{Tanaka2025VDocRAGRG} and \cite{Chandrasekhar2026MaterialDA}.\\
+This project aims to integrate various technologies for document processing, visual understanding, search, and local language models to develop an \ac{AI}-based research documents database. The MinerU library \cite{opendatalab2026mineru} will be used to perform layout-aware \ac{PDF} parsing tasks, whereas PyMuPDF \cite{artifex2026pymupdf} will facilitate the handling of \ac{PDF} and page-level tasks like extraction and rendering of pages. Tesseract \ac{OCR} \cite{Smith2007AnOO} will perform the task of extracting text from scanned pages or images. To process visual information (images, figures, etc.), Qwen2.5-VL-7B-Instruct \cite{qwen2025qwen25vl} will be used to understand the information that cannot be comprehended using text extraction techniques alone. The use of visual information alongside textual content is also supported by multimodal document-processing approaches presented in \cite{Tanaka2025VDocRAGRG} and \cite{Zhai2026DualChannel}.\\
 
-To perform information retrieval, the semantic embedding of the meaning of the content in the documents will be created by BGE-M3 \cite{Chen2024M3EmbeddingMM} and stored/retrieved via ChromaDB \cite{huber2026chroma}. The \ac{BM25} algorithm \cite{Robertson2009ThePR} will also be used in conjunction with semantic search in the case of exact keyword matching. The ColQwen2 model \cite{Faysse2024ColPaliED} is used to retrieve visuals independently. The outputs of the text and visual searches will be merged and ranked using the \ac{RRF} algorithm \cite{Cormack2009ReciprocalRF}, which is an algorithm and not an independent software tool. Finally, the most relevant information along with original visuals obtained from the retrieval process will be used as the context for Qwen2.5-VL-7B-Instruct \cite{Bai2025Qwen25VLTR}, running locally on Ollama \cite{morgan2026ollama}, to generate output based on the research documents.
+To perform information retrieval, the semantic embedding of the meaning of the content in the documents will be created by BGE-M3 \cite{Chen2024M3EmbeddingMM} and stored/retrieved via ChromaDB \cite{huber2026chroma}. The \ac{BM25} algorithm \cite{Robertson2009ThePR} will also be used in conjunction with semantic search in the case of exact keyword matching. The ColQwen2 model \cite{Faysse2024ColPaliED} is used to retrieve visuals independently. The outputs of the text and visual searches will be merged and ranked using the \ac{RRF} algorithm \cite{Cormack2009ReciprocalRF}, which is an algorithm and not an independent software tool. Finally, the most relevant information along with original visuals obtained from the retrieval process will be used as the context for Qwen2.5-VL-7B-Instruct \cite{qwen2025qwen25vl}, running locally on Ollama \cite{morgan2026ollama}, to generate output based on the research documents.
 
 \cleardoublepage
 \section{Project Requirements}
@@ -424,10 +392,10 @@ This system design is predicated on the necessity of establishing a well-organiz
 \subsubsection{Architectural Design}
 The multilayered architecture was used for structuring the backend system, where there are four different layers, such as the API layer, application layer, multimodal processing and retrieval layer, and data access and storage layer. This kind of architecture improves the clarity, flexibility, maintenance, and extendibility of the system since each layer has a well-defined role in the system. Furthermore , the architecture helps the different components to interact in a coordinated manner without overlapping the roles.
 
-\subsubsection{Local Processing and Privacy }
-Instead of using cloud \ac{AI} services for processing, local processing was employed . This was done because it is essential that the documents may contain unpublished academic research or sensitive information. Local processing allows the system to have more control over its data by not having to transfer any documents to external servers.
+\subsubsection{Local Processing and Privacy}
+Instead of using cloud \ac{AI} services for processing, local processing was employed. This was done because it is essential that the documents may contain unpublished academic research or sensitive information. Local processing allows the system to have more control over its data by not having to transfer any documents to external servers.
 
-\subsubsection{Document Processing Tools }
+\subsubsection{Document Processing Tools}
 MinerU was selected because of its capability to perform document layout analysis and structured content extraction without losing the connections between document components. \ac{PDF} handling is done through PyMuPDF, and Tesseract \ac{OCR} is used for extracting the text from scanned documents. These tools facilitate the preparation of research documents for further analysis.
 
 \subsubsection{Hybrid and Visual Retrieval }
@@ -476,13 +444,13 @@ Second, the question answering operation is presented as another workflow, as sh
 
 
 \subsubsection{Wireframes of the Proposed System}
-Wireframes represent the suggested interface of an AI-powered research document repository, showing how the user interacts with the system. They mainly concentrate on some important screens and their functions, including uploading research documents, looking through uploaded files, and interacting with a local \ac{AI} model by submitting questions about the documents via chat interface. The interface is aimed at being intuitive and understandable, allowing users to interact with the system easily.\\
+Wireframes represent the suggested interface of an \ac{AI}-powered research document repository, showing how the user interacts with the system. They mainly concentrate on some important screens and their functions, including uploading research documents, looking through uploaded files, and interacting with a local \ac{AI} model by submitting questions about the documents via chat interface. The interface is aimed at being intuitive and understandable, allowing users to interact with the system easily.\\
 
-After processing the document, users have the opportunity to submit queries related to its contents via chat interface. First of all, the system checks whether the selected document is processed and indexed. Then, textual data are retrieved using the keyword-based search \ac{BM25} and dense semantic search, and the results are fused using the \ac{RRF} algorithm. In case there are any visuals within the document, related visual findings are extracted and fused with textual findings by means of "multimodal retrieval fusion." Finally, the most important information is sent to a  \ac{VLM}.
+After processing the document, users have the opportunity to submit queries related to its contents via chat interface. First, the system checks whether the selected document is processed and indexed. Then, textual data are retrieved using the keyword-based search \ac{BM25} and dense semantic search, and the results are fused using the \ac{RRF} algorithm. In case there are any visuals within the document, related visual findings are extracted and fused with textual findings by means of "multimodal retrieval fusion." Finally, the most important information is sent to a  \ac{VLM}.
 
 
 \subsubsection{Use Case Diagram of the System}
-The Use Case Diagram shows a view of the primary interactions that occur between users and the AI-Based Research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
+The Use Case Diagram shows a view of the primary interactions that occur between users and the \ac{AI}-based research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
 
 Furthermore, the use case diagram describes the process of answering questions. Users raise questions which are processed by the system whereby it retrieves relevant textual and visual data from the uploaded documents. The retrieved results are combined using \ac{RRF} and then provided to the local generative AI model which generates the answer according to the evidence presented to it. Lastly, the answer is presented together with references which aid users in verifying information and determining its source. This can be viewed in Figure~\ref{fig:Use_Case_Diagrams} below.
 \begin{figure}[H]
@@ -494,7 +462,7 @@ Furthermore, the use case diagram describes the process of answering questions. 
 
 \subsubsection{Activity Diagram of ???}
 \subsubsection{Question Answering Sequence Diagram}
-Hi Figure~\ref{fig:QA sequence diagram}
+Figure~\ref{fig:QA sequence diagram}
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{QA sequence diagram.png}
