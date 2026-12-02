@@ -374,7 +374,7 @@ The first part of the system architecture design is the client-server architectu
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{Client-Server Diagram.png}
-\caption[Client-Server diagram]{Client-Server diagram.}
+\caption[Client-server diagram showing an overall overview of the system]{Client-server diagram showing an overall overview of the system.}
 \label{fig:client-server_diagram}
 \end{figure}
 
@@ -462,13 +462,18 @@ Furthermore, the use case diagram describes the process of answering questions. 
 
 \subsubsection{Activity Diagram of ???}
 \subsubsection{Question Answering Sequence Diagram}
-Figure~\ref{fig:QA sequence diagram}
+The question-answering sequence diagram shown in Figure~\ref{fig:QA sequence diagram} presents a detailed view of system interactions and flow of requests and responses in the question-answering process, assuming the research document already uploaded and processed previously. The process starts when the user submits a question, selects documents to search in, and requests an answer. Then, the web-based interface, called the web-based client, receives the request and sends the question request to the backend \ac{API}, which forwards the request to the application layer. The application layer coordinates the workflow of system operations. It starts by requesting the multimodal retrieval from the multimodal retriever.
+
 \begin{figure}[H]
 \centering
 \includegraphics[width=1\textwidth]{QA sequence diagram.png}
-\caption[QA sequence diagram]{QA sequence diagram.}
+\caption[Question-answering sequence diagram presenting the sequence of requests and responses between system components]{Question-answering sequence diagram presenting the sequence of requests and responses between system components.}
 \label{fig:QA sequence diagram}
 \end{figure}
+
+The actual question answering process starts when the multimodal retriever performs textual keyword search (\ac{BM25} retrieval) on the textual data that exists in the selected documents and has been indexed and stored in the local data storage. Then, the local data storage returns the ranked textual results. The multimodal retriever performs another search on textual data by performing dense semantic retrieval and receives the response from the local data storage with the ranked semantic results. The multimodal retriever performs a visual index search to retrieve a ranked list of visuals relevant to the question. Then, it checks the availability of visual representations in indexed documents that were selected for question answering. If the local data storage contains relevant visual representations, it will return the ranked visual list. Otherwise, it will return an empty list. After initial data ranking, the multimodal retriever submits the textual and visual rankings to the \ac{RRF} fusion component. First, it will apply the \ac{RRF} algorithm to combine the two textual ranked lists retrieved by \ac{BM25} and dense semantic retrieval. The result will be combined with the ranked visual list using the \ac{RRF} algorithm to produce the final fused ranked results that will be returned to the multimodal retriever.\\
+
+The previous steps are done locally inside the backend server to retrieve relevant content, but the answer has not been generated yet. The multimodal retriever ends the retrieval process by returning the results to the application layer. The application layer checks the availability of retrieved relevant results. If relevant results are found, the application layer will send the user question and top-k retrieved content with their references to the local \ac{VLM} to generate the answer. The visuals are also provided to the generation model to enhance the answer results. Otherwise, the application layer prepares a response indicating that there are no answers retrieved from the selected documents. After preparing the answer or the no-answer response, one of them will be sent to the backend \ac{API} and then to the web-based interface. Finally, the response will be displayed through the webpage to the user.
 
 \subsubsection{Database Design of the Research Document Q\&A System}
 Figure~\ref{fig:er-diagram} shows a database design that defines the structural organization of document storage, extracted multimodal components, indexing references, and retrieved items.\\
