@@ -419,7 +419,7 @@ Wireframes represent the suggested interface of an \ac{AI}-powered research docu
 \label{fig:Upload_Documents_Screen}
 \end{figure}
 
-The Document Uploading Screen shown in Figure~\ref{fig:Upload_Documents_Screen} is used to upload research documents into the repository by either selecting or uploading PDF documents via the web interface. It contains a basic uploading section wherein users can browse or simply drag and drop the selected file to be uploaded in the specified area. Once the user selects the file, the interface will show the selected file and give the upload option to begin the upload process. Upon successful upload, the document will then be transferred to the local backend where the extraction and indexing of its text and graphics take place.
+The Document Uploading Screen shown in Figure~\ref{fig:Upload_Documents_Screen} is used to upload research documents into the repository by either selecting or uploading \ac{PDF} documents via the web interface. It contains a basic uploading section wherein users can browse or simply drag and drop the selected file to be uploaded in the specified area. Once the user selects the file, the interface will show the selected file and give the upload option to begin the upload process. Upon successful upload, the document will then be transferred to the local backend where the extraction and indexing of its text and graphics take place.
 
 \begin{figure}[H]
 \centering
@@ -428,7 +428,7 @@ The Document Uploading Screen shown in Figure~\ref{fig:Upload_Documents_Screen} 
 \label{fig:Documents_Viewing}
 \end{figure}
 
-With the Document Viewing Screen shown in Figure~\ref{fig:Documents_Viewing}, the user can gain access to all the research documents that have been uploaded to the repository. The available documents are displayed on the screen in an organized list. There is a document preview section where the user can read the selected PDF and flip through its pages. The screen is meant to facilitate the review of research materials by the user and access the necessary information. The user can start asking questions regarding the selected document.
+With the Document Viewing Screen shown in Figure~\ref{fig:Documents_Viewing}, the user can gain access to all the research documents that have been uploaded to the repository. The available documents are displayed on the screen in an organized list. There is a document preview section where the user can read the selected \ac{PDF} and flip through its pages. The screen is meant to facilitate the review of research materials by the user and access the necessary information. The user can start asking questions regarding the selected document.
 
 \begin{figure}[H]
 \centering
@@ -440,7 +440,7 @@ With the Document Viewing Screen shown in Figure~\ref{fig:Documents_Viewing}, th
 On the Chat screen shown in Figure~\ref{fig:Chat_Screen}, there is an interface through which people can ask natural language-based queries to a certain research paper that the user selected. People can type the questions in the message box and send them to the computer. The computer will fetch textual and graphical elements related to the question from the processed research document and will combine the fetched data to form a response using the local AI-based software. The response will be given on the chat screen with references to the relevant parts/pages of the document. 
 
 \subsubsection{Use Case Diagram of the System}
-The Use Case Diagram shows a view of the primary interactions that occur between users and the \ac{AI}-based research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
+The Use Case Diagram shows a view of the primary interactions that occur between researchers and students, and the \ac{AI}-based research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
 
 Furthermore, the use case diagram describes the process of answering questions. Users raise questions which are processed by the system whereby it retrieves relevant textual and visual data from the uploaded documents. The retrieved results are combined using \ac{RRF} and then provided to the local generative AI model which generates the answer according to the evidence presented to it. Lastly, the answer is presented together with references which aid users in verifying information and determining its source. This can be viewed in Figure~\ref{fig:Use_Case_Diagrams} below.
 \begin{figure}[H]
