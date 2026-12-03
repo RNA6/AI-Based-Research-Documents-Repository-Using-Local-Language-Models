@@ -397,26 +397,21 @@ MinerU was selected because of its capability to perform document layout analysi
 
 \subsubsection{Hybrid and Visual Retrieval }
 
-A combination of keyword-based and semantic retrieval was selected to improve the retrieval of relevant information. \ac{BM25} identifies content based on keyword matching, while BGE-M3 generates semantic embeddings to retrieve information based on meaning. ChromaDB is used to store and retrieve vector representations.\\
-
-For visual information, ColQwen2 is used to retrieve relevant figures, charts, and other visual elements independently. The \ac{RRF} algorithm combines the retrieved results from the different retrieval methods into a unified ranking.
+A combination of keyword-based and semantic retrieval was selected to improve the retrieval of relevant information. \ac{BM25} identifies content based on keyword matching, while BGE-M3 generates semantic embeddings to retrieve information based on meaning. ChromaDB is used to store and retrieve vector representations. For visual information, ColQwen2 is used to retrieve relevant figures, charts, and other visual elements independently. The \ac{RRF} algorithm combines the retrieved results from the different retrieval methods into a unified ranking.
 
 \subsubsection{Local AI Model}
 It has been selected to use Qwen2.5-VL-7B-Instruct as the \ac{VLM} because it is important to have knowledge of both visuals and text for this project. By running this model using Ollama, it is possible for the system to provide the output using the retrieved document's content.
 
 \subsubsection{Web-Based Interface }
-A web-based interface has been selected to ensure that the system is easy to access and use. HTML, CSS, and JavaScript will be used to create the front end, while PHP will serve as the interface for the web application and act as a means to connect the front end with the back end. The back end, on the other hand, uses Python to perform all its tasks.\\
-
-Overall, all these choices of technologies and approaches help achieve the key goals of the project in that it is a well-organized and multimodal database with a focus on privacy.
+A web-based interface has been selected to ensure that the system is easy to access and use. HTML, CSS, and JavaScript will be used to create the front end, while PHP will serve as the interface for the web application and act as a means to connect the front end with the back end. The back end, on the other hand, uses Python to perform all its tasks. Overall, all these choices of technologies and approaches help achieve the key goals of the project in that it is a well-organized and multimodal database with a focus on privacy.
 
 
 \subsection{System Diagrams}
 The system moves through different stages and performs several operations. This section presents the system organization and operations from different perspectives in several diagrams. These diagrams are mainly used to provide a descriptive overview of the system by illustrating how it is organized, how its components interact with one another, and how the workflow of the system operations can be presented. In addition, system diagrams will provide a clear understanding of the system design and implementation. The following subsections describe some diagrams used to present the proposed system.
 
 \subsubsection{Wireframes of the Proposed System}
-Wireframes represent the suggested interface of an \ac{AI}-powered research document repository, showing how the user interacts with the system. They mainly concentrate on some important screens and their functions, including uploading research documents, looking through uploaded files, and interacting with a local \ac{AI} model by submitting questions about the documents via chat interface. The interface is aimed at being intuitive and understandable, allowing users to interact with the system easily.\\
+Wireframes represent the suggested interface of an \ac{AI}-powered research document repository, showing how the user interacts with the system. They mainly concentrate on some important screens and their functions, including uploading research documents, looking through uploaded files, and interacting with a local \ac{AI} model by submitting questions about the documents via chat interface. The interface is aimed at being intuitive and understandable, allowing users to interact with the system easily.
 
-After processing the document, users have the opportunity to submit queries related to its contents via chat interface. First, the system checks whether the selected document is processed and indexed. Then, textual data are retrieved using the keyword-based search \ac{BM25} and dense semantic search, and the results are fused using the \ac{RRF} algorithm. In case there are any visuals within the document, related visual findings are extracted and fused with textual findings by means of "multimodal retrieval fusion." Finally, the most important information is sent to a  \ac{VLM}.
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.7\textwidth]{Upload Documents.jpg}
@@ -424,7 +419,7 @@ After processing the document, users have the opportunity to submit queries rela
 \label{fig:Upload_Documents_Screen}
 \end{figure}
 
-The Document Uploading Screen is used to upload research documents into the repository by either selecting or uploading PDF documents via the web interface. It contains a basic uploading section wherein users can browse or simply drag and drop the selected file to be uploaded in the specified area. Once the user selects the file, the interface will show the selected file and give the upload option to begin the upload process. Upon successful upload, the document will then be transferred to the local backend where the extraction and indexing of its text and graphics take place.
+The Document Uploading Screen shown in Figure~\ref{fig:Upload_Documents_Screen} is used to upload research documents into the repository by either selecting or uploading PDF documents via the web interface. It contains a basic uploading section wherein users can browse or simply drag and drop the selected file to be uploaded in the specified area. Once the user selects the file, the interface will show the selected file and give the upload option to begin the upload process. Upon successful upload, the document will then be transferred to the local backend where the extraction and indexing of its text and graphics take place.
 
 \begin{figure}[H]
 \centering
@@ -433,7 +428,7 @@ The Document Uploading Screen is used to upload research documents into the repo
 \label{fig:Documents_Viewing}
 \end{figure}
 
-With the Document Viewing Screen, the user can gain access to all the research documents that have been uploaded to the repository. The available documents are displayed on the screen in an organized list. There is a document preview section where the user can read the selected PDF and flip through its pages. The screen is meant to facilitate the review of research materials by the user and access the necessary information. The user can start asking questions regarding the selected document.
+With the Document Viewing Screen shown in Figure~\ref{fig:Documents_Viewing}, the user can gain access to all the research documents that have been uploaded to the repository. The available documents are displayed on the screen in an organized list. There is a document preview section where the user can read the selected PDF and flip through its pages. The screen is meant to facilitate the review of research materials by the user and access the necessary information. The user can start asking questions regarding the selected document.
 
 \begin{figure}[H]
 \centering
@@ -442,7 +437,7 @@ With the Document Viewing Screen, the user can gain access to all the research d
 \label{fig:Chat_Screen}
 \end{figure}
 
-On the Chat screen, there is an interface through which people can ask natural language-based queries to a certain research paper that the user selected. People can type the questions in the message box and send them to the computer. The computer will fetch textual and graphical elements related to the question from the processed research document and will combine the fetched data to form a response using the local AI-based software. The response will be given on the chat screen with references to the relevant parts/pages of the document. 
+On the Chat screen shown in Figure~\ref{fig:Chat_Screen}, there is an interface through which people can ask natural language-based queries to a certain research paper that the user selected. People can type the questions in the message box and send them to the computer. The computer will fetch textual and graphical elements related to the question from the processed research document and will combine the fetched data to form a response using the local AI-based software. The response will be given on the chat screen with references to the relevant parts/pages of the document. 
 
 \subsubsection{Use Case Diagram of the System}
 The Use Case Diagram shows a view of the primary interactions that occur between users and the \ac{AI}-based research Documents Repository. It illustrates the functionalities of the system, where users can upload, access and manipulate research documents and raise queries regarding them. Once the document has been uploaded into the system, the system processes it by parsing its contents and extracting both text and visuals to be indexed. As shown in Figure~\ref{fig:Use_Case_Diagrams} below, the above functionalities constitute the core functionalities of the system.\\
@@ -497,17 +492,11 @@ The actual question answering process starts when the multimodal retriever perfo
 The previous steps are done locally inside the backend server to retrieve relevant content, but the answer has not been generated yet. The multimodal retriever ends the retrieval process by returning the results to the application layer. The application layer checks the availability of retrieved relevant results. If relevant results are found, the application layer will send the user question and top-k retrieved content with their references to the local \ac{VLM} to generate the answer. The visuals are also provided to the generation model to enhance the answer results. Otherwise, the application layer prepares a response indicating that there are no answers retrieved from the selected documents. After preparing the answer or the no-answer response, one of them will be sent to the backend \ac{API} and then to the web-based interface. Finally, the response will be displayed through the webpage to the user.
 
 \subsubsection{Database Design of the Research Document Q\&A System}
-Figure~\ref{fig:er-diagram} shows a database design that defines the structural organization of document storage, extracted multimodal components, indexing references, and retrieved items.\\
+Figure~\ref{fig:er-diagram} shows a database design that defines the structural organization of document storage, extracted multimodal components, indexing references, and retrieved items. The \texttt{DOCUMENT} entity stores metadata for uploaded research papers, including file paths, page count, and processing status. Each document is analyzed into several \texttt{DOCUMENT\_ELEMENT} entities, which represent the extracted structural components such as paragraphs, figures, tables, and graphs. These elements retain their spatial coordinates and page numbers, reflecting the deep layout-aware parsing strategy used in the system.\\
 
-The \texttt{DOCUMENT} entity stores metadata for uploaded research papers, including file paths, page count, and processing status. Each document is analyzed into several \texttt{DOCUMENT\_ELEMENT} entities, which represent the extracted structural components such as paragraphs, figures, tables, and graphs. These elements retain their spatial coordinates and page numbers, reflecting the deep layout-aware parsing strategy used in the system.\\
+Text elements are broken down into \texttt{TEXT\_CHUNK} entities to handle different media independently. This division maintains a coherent context without arbitrary boundaries; at the same time, visual elements are processed by a locally hosted \ac{VLM} to generate \texttt{VISUAL\_DESCRIPTION} entities, where these entities store high-level summaries and detailed textual descriptions of figures and diagrams, which help for retrieval purposes. The \texttt{TEXT\_INDEX\_ENTRY} entity stores references to semantic embeddings along with references to the \ac{BM25} keyword index. The \texttt{VISUAL\_INDEX\_ENTRY} entity stores references to visual embeddings, enabling independent visual retrieval without relying solely on textual descriptions.\\
 
-Text elements are broken down into \texttt{TEXT\_CHUNK} entities to handle different media independently. This division maintains a coherent context without arbitrary boundaries; at the same time, visual elements are processed by a locally hosted \ac{VLM} to generate \texttt{VISUAL\_DESCRIPTION} entities, where these entities store high-level summaries and detailed textual descriptions of figures and diagrams, which help for retrieval purposes.\\
-
-The \texttt{TEXT\_INDEX\_ENTRY} entity stores references to semantic embeddings along with references to the \ac{BM25} keyword index. The \texttt{VISUAL\_INDEX\_ENTRY} entity stores references to visual embeddings, enabling independent visual retrieval without relying solely on textual descriptions.\\
-
-The \texttt{QUESTION} entity records user queries in natural language along with system-generated answers and timestamps. The \texttt{QUESTION\_DOCUMENT} entity resolves the many-to-many relationship between questions and documents, allowing a single question to target multiple documents and vice versa. The \texttt{RETRIEVED\_ITEM} entity stores the specific multimodal evidence (pieces of text or visual elements) used to answer a specific question, as this entity provides a record of how the evidence was ranked and combined before generating the answer.\\
-
-This structured design ensures that the system can efficiently store, index, and retrieve textual and visual information, while maintaining the independence of each modality until the final integration of the retrieval.
+The \texttt{QUESTION} entity records user queries in natural language along with system-generated answers and timestamps. The \texttt{QUESTION\_DOCUMENT} entity resolves the many-to-many relationship between questions and documents, allowing a single question to target multiple documents and vice versa. The \texttt{RETRIEVED\_ITEM} entity stores the specific multimodal evidence (pieces of text or visual elements) used to answer a specific question, as this entity provides a record of how the evidence was ranked and combined before generating the answer. This structured design ensures that the system can efficiently store, index, and retrieve textual and visual information, while maintaining the independence of each modality until the final integration of the retrieval.
 
 \begin{figure}[H]
 \centering
